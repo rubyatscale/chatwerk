@@ -1,3 +1,4 @@
+# typed: false
 # frozen_string_literal: true
 
 module Chatwerk
@@ -25,9 +26,9 @@ module Chatwerk
             say "No files found for #{constant} with code: #{code}" if files.empty?
 
             files.each do |file_with_line|
-              file, line = file_with_line.split(':')
+              file, line = file_with_line.split(":")
               files_to_violations[file] ||= []
-              files_to_violations[file] << { constant:, code:, line: line }
+              files_to_violations[file] << { constant:, code:, line: }
             end
           end
         end

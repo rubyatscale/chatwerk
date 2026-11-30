@@ -1,6 +1,7 @@
+# typed: false
 # frozen_string_literal: true
 
-require 'mcp'
+require "mcp"
 
 module Chatwerk
   module Tools
@@ -14,21 +15,25 @@ module Chatwerk
       input_schema(
         properties: {
           package_path: {
-            type: 'string',
-            description: "A partial package path name to constrain the results (e.g. 'packs/product_services/payments/banks' or 'payments/banks')."
-          }
+            type: "string",
+            description: "A partial package path name to constrain the results (e.g. 'packs/product_services/payments/banks' or 'payments/banks').",
+          },
         }
       )
 
       class << self
         def call(server_context:, package_path: nil)
           Helpers.chdir
-          result = Api.packages(package_path: package_path)
+          result = Api.packages(package_path:)
 
-          MCP::Tool::Response.new([{
-                                    type: 'text',
-                                    text: result
-                                  }])
+          MCP::Tool::Response.new(
+            [
+              {
+                type: "text",
+                text: result,
+              },
+            ]
+          )
         end
       end
     end

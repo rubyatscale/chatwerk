@@ -1,6 +1,16 @@
+inherit_from: .rubocop_todo.yml
+
+inherit_mode:
+  merge:
+    - Exclude
+    - Include
+
+inherit_gem:
+  rubocop-gusto:
+    - config/default.yml
+
 plugins:
-  - rubocop-sorbet
-  - rubocop-performance
+  - rubocop-gusto
 
 AllCops:
   TargetRubyVersion: 3.3
@@ -10,7 +20,7 @@ AllCops:
     - bin/**/*
     - vendor/**/*
 
-Sorbet/StrictSigil:
+Gemspec/RequireMFA:
   Enabled: false
 
 Layout/ExtraSpacing:
@@ -18,46 +28,13 @@ Layout/ExtraSpacing:
   Exclude:
     - danger-packwerk.gemspec
 
+Layout/LineLength:
+  Enabled: false
+
 Layout/SpaceAroundOperators:
   Enabled: true
   Exclude:
     - danger-packwerk.gemspec
-
-Sorbet/ValidSigil:
-  Enabled: true
-
-Gemspec/RequireMFA:
-  Enabled: false
-
-Layout/LineLength:
-  Enabled: false
-
-Metrics/BlockLength:
-  Enabled: false
-
-Style/Documentation:
-  Enabled: false
-
-Style/SignalException:
-  Enabled: false
-
-Style/MultilineBlockChain:
-  Enabled: false
-
-Metrics/MethodLength:
-  Enabled: false
-
-Metrics/CyclomaticComplexity:
-  Enabled: false
-
-Metrics/ModuleLength:
-  Enabled: false
-
-Metrics/ClassLength:
-  Enabled: false
-
-Sorbet/FalseSigil:
-  Enabled: false
 
 Lint/UnusedMethodArgument:
   Enabled: false
@@ -65,23 +42,63 @@ Lint/UnusedMethodArgument:
 Metrics/AbcSize:
   Enabled: false
 
-Style/GuardClause:
+Metrics/BlockLength:
   Enabled: false
 
-Style/NumericPredicate:
+Metrics/ClassLength:
   Enabled: false
 
-Metrics/PerceivedComplexity:
+Metrics/CyclomaticComplexity:
+  Enabled: false
+
+Metrics/MethodLength:
+  Enabled: false
+
+Metrics/ModuleLength:
   Enabled: false
 
 Metrics/ParameterLists:
   Enabled: false
 
-Style/SuperArguments:
+Metrics/PerceivedComplexity:
   Enabled: false
+
+Naming/BlockForwarding:
+  Enabled: false
+
+RSpec/NotToNot:
+  Enabled: true
+
+Sorbet/FalseSigil:
+  Enabled: false
+
+Sorbet/StrictSigil:
+  Enabled: false
+
+Sorbet/ValidSigil:
+  Enabled: true
 
 Style/ArgumentsForwarding:
   Enabled: false
 
-Naming/BlockForwarding:
+Style/Documentation:
+  Enabled: false
+
+Style/GuardClause:
+  Enabled: false
+
+Style/MultilineBlockChain:
+  Enabled: false
+
+Style/NumericPredicate:
+  Enabled: false
+
+Style/SignalException:
+  Enabled: false
+
+Style/StringLiterals:
+  Enabled: true
+  EnforcedStyle: double_quotes
+
+Style/SuperArguments:
   Enabled: false

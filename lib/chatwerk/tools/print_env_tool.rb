@@ -1,13 +1,14 @@
+# typed: false
 # frozen_string_literal: true
 
-require 'mcp'
-require_relative '../helpers'
+require "mcp"
+require_relative "../helpers"
 
 module Chatwerk
   module Tools
     # Print environment information tool
     class PrintEnvTool < MCP::Tool
-      description 'Get the current working directory and environment path of the MCP server, ensuring correct directory context'
+      description "Get the current working directory and environment path of the MCP server, ensuring correct directory context"
 
       input_schema(
         properties: {}
@@ -25,10 +26,14 @@ module Chatwerk
           end
           msg << ENV.to_h.map { |key, value| "#{key}=#{value}" }.join("\n")
 
-          MCP::Tool::Response.new([{
-                                    type: 'text',
-                                    text: msg
-                                  }])
+          MCP::Tool::Response.new(
+            [
+              {
+                type: "text",
+                text: msg,
+              },
+            ]
+          )
         end
       end
     end

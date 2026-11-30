@@ -1,3 +1,4 @@
+# typed: false
 # frozen_string_literal: true
 
 module Chatwerk
@@ -25,11 +26,11 @@ module Chatwerk
       private
 
       def template(**data)
-        raise NotImplementedError, 'Subclasses must implement the #template method'
+        raise NotImplementedError, "Subclasses must implement the #template method"
       end
 
-      def say(message = '')
-        @output ||= +''
+      def say(message = "")
+        @output ||= +""
         @output << message << "\n"
       end
 

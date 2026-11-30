@@ -1,14 +1,14 @@
+# typed: false
 # frozen_string_literal: true
 
 module Chatwerk
   class Error < RuntimeError
     def initialize(error, package_path: nil, **args)
-      message =
-        if package_path && !package_path.empty?
-          "There was a problem finding or accessing #{package_path.inspect}"
-        else
-          'There was a problem accessing package information'
-        end
+      if package_path && !package_path.empty?
+        message = "There was a problem finding or accessing #{package_path.inspect}"
+      else
+        message = "There was a problem accessing package information"
+      end
 
       super(<<~ERROR)
         #{message}

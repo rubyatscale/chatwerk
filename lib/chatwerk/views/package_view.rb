@@ -1,3 +1,4 @@
+# typed: false
 # frozen_string_literal: true
 
 module Chatwerk
@@ -8,17 +9,19 @@ module Chatwerk
         consumers += package.consumer_names
         consumers.uniq.sort!
 
-        say YAML.dump({
-          name: package.name,
-          enforce_dependencies: package.enforce_dependencies,
-          enforce_privacy: package.enforce_privacy,
-          owner: package.owner,
-          metadata: package.metadata,
-          dependencies: package.dependency_names,
-          consumers:,
-          todos_count: package.todos.count,
-          violations_count: package.violations.count
-        }.transform_keys(&:to_s))
+        say YAML.dump(
+          {
+            name: package.name,
+            enforce_dependencies: package.enforce_dependencies,
+            enforce_privacy: package.enforce_privacy,
+            owner: package.owner,
+            metadata: package.metadata,
+            dependencies: package.dependency_names,
+            consumers:,
+            todos_count: package.todos.count,
+            violations_count: package.violations.count,
+          }.transform_keys(&:to_s)
+        )
       end
     end
   end

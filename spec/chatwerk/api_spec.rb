@@ -1,43 +1,44 @@
+# typed: false
 # frozen_string_literal: true
 
 RSpec.describe Chatwerk::Api do
-  let(:pwd) { '/test/workspace' }
-  let(:package_path) { 'packs/test_package' }
-  let(:constant_name) { '::TestPackage::TestClass' }
-  let(:package) { instance_double('Packwerk::Package', name: 'packs/test_package') }
-  let(:violations) { instance_double('QueryPackwerk::Violations') }
-  let(:anonymous_source_counts) { { '::TestPackage::TestClass' => { 'example usage' => 1, 'another example' => 2 } } }
-  let(:anonymous_sources_with_locations) { { '::TestPackage::TestClass' => { 'example usage' => ['app/models/test.rb:1'] } } }
+  let(:pwd) { "/test/workspace" }
+  let(:package_path) { "packs/test_package" }
+  let(:constant_name) { "::TestPackage::TestClass" }
+  let(:package) { instance_double("Packwerk::Package", name: "packs/test_package") }
+  let(:violations) { instance_double("QueryPackwerk::Violations") }
+  let(:anonymous_source_counts) { { "::TestPackage::TestClass" => { "example usage" => 1, "another example" => 2 } } }
+  let(:anonymous_sources_with_locations) { { "::TestPackage::TestClass" => { "example usage" => ["app/models/test.rb:1"] } } }
 
   before do
     allow(Chatwerk::Helpers).to receive(:chdir)
   end
 
-  describe '.packages' do
-    context 'when packages exist' do
+  describe ".packages" do
+    context "when packages exist" do
       before do
-        allow(File).to receive(:exist?).with('packwerk.yml').and_return(true)
+        allow(File).to receive(:exist?).with("packwerk.yml").and_return(true)
         allow(Chatwerk::Helpers).to receive(:all_packages).and_return([package])
       end
 
-      it 'returns the packages view' do
+      it "returns the packages view" do
         expect(described_class.packages).to eq("packs/test_package\n")
       end
 
-      it 'accepts an optional package path filter' do
+      it "accepts an optional package path filter" do
         expect(Chatwerk::Helpers).to receive(:all_packages).with(package_path).and_return([package])
-        described_class.packages(package_path: package_path)
+        described_class.packages(package_path:)
       end
     end
 
-    context 'when no packages exist' do
+    context "when no packages exist" do
       before do
-        allow(File).to receive(:exist?).with('packwerk.yml').and_return(true)
+        allow(File).to receive(:exist?).with("packwerk.yml").and_return(true)
         allow(Chatwerk::Helpers).to receive(:all_packages).and_return([])
-        allow(Chatwerk::Helpers).to receive(:pwd).and_return('/test/workspace')
+        allow(Chatwerk::Helpers).to receive(:pwd).and_return("/test/workspace")
       end
 
-      it 'returns the no packages view' do
+      it "returns the no packages view" do
         expect(described_class.packages).to eq(<<~STRING)
           0 packages found.
           `packwerk.yml` file exists in project root: /test/workspace
@@ -49,41 +50,41 @@ RSpec.describe Chatwerk::Api do
       end
     end
 
-    context 'when an error occurs' do
+    context "when an error occurs" do
       before do
-        allow(Chatwerk::Helpers).to receive(:all_packages).and_raise(StandardError.new('test error'))
+        allow(Chatwerk::Helpers).to receive(:all_packages).and_raise(StandardError.new("test error"))
       end
 
-      it 'returns the error view' do
+      it "returns the error view" do
         expect { described_class.packages }.to raise_error(Chatwerk::Error)
       end
     end
   end
 
-  describe '.package' do
+  describe ".package" do
     before do
       allow(Chatwerk::Helpers).to receive(:all_packages).and_return([package])
       # this view is tested well in the views/package_view_spec.rb and it's complicated to render
-      allow(Chatwerk::Views::PackageView).to receive(:render).with(package:).and_return('package view')
+      allow(Chatwerk::Views::PackageView).to receive(:render).with(package:).and_return("package view")
     end
 
-    it 'returns the package view' do
-      expect(described_class.package(package_path: package_path)).to eq('package view')
+    it "returns the package view" do
+      expect(described_class.package(package_path:)).to eq("package view")
     end
 
-    context 'when an error occurs' do
+    context "when an error occurs" do
       before do
-        allow(Chatwerk::Helpers).to receive(:all_packages).and_raise(StandardError.new('test error'))
+        allow(Chatwerk::Helpers).to receive(:all_packages).and_raise(StandardError.new("test error"))
       end
 
-      it 'returns the error view' do
-        expect { described_class.package(package_path: package_path) }.to raise_error(Chatwerk::Error)
+      it "returns the error view" do
+        expect { described_class.package(package_path:) }.to raise_error(Chatwerk::Error)
       end
     end
   end
 
-  describe '.package_todos' do
-    let(:expected_output) { 'test output' }
+  describe ".package_todos" do
+    let(:expected_output) { "test output" }
 
     before do
       allow(Chatwerk::Helpers).to receive(:all_packages).and_return([package])
@@ -91,89 +92,89 @@ RSpec.describe Chatwerk::Api do
       allow(violations).to receive(:anonymous_sources_with_locations).and_return(anonymous_sources_with_locations)
     end
 
-    it 'returns the violations details view' do
-      expect(described_class.package_todos(package_path: package_path, constant_name: constant_name)).to eq(<<~STRING)
+    it "returns the violations details view" do
+      expect(described_class.package_todos(package_path:, constant_name:)).to eq(<<~STRING)
         app/models/test.rb
         1:   example usage
       STRING
     end
 
-    context 'when no violations found' do
-      it 'returns the no violations view' do
+    context "when no violations found" do
+      it "returns the no violations view" do
         allow(violations).to receive(:anonymous_sources_with_locations).and_return({})
-        expect(described_class.package_todos(package_path: package_path, constant_name: constant_name).strip).to eq(<<~STRING.strip)
+        expect(described_class.package_todos(package_path:, constant_name:).strip).to eq(<<~STRING.strip)
           No violations found in "packs/test_package" for "::TestPackage::TestClass".
           Ensure that constant_name is given in the format of "::ConstantName" or "::ConstantName::NestedConstant".
         STRING
       end
     end
 
-    context 'without constant name' do
-      let(:constant_name) { '' }
+    context "without constant name" do
+      let(:constant_name) { "" }
 
-      it 'returns the violations list view' do
+      it "returns the violations list view" do
         allow(violations).to receive(:anonymous_source_counts).and_return(anonymous_source_counts)
-        expect(described_class.package_todos(package_path: package_path)).to eq(<<~STRING)
+        expect(described_class.package_todos(package_path:)).to eq(<<~STRING)
           ::TestPackage::TestClass (3 violations)
         STRING
       end
     end
 
-    context 'when an error occurs' do
+    context "when an error occurs" do
       before do
-        allow(Chatwerk::Helpers).to receive(:all_packages).and_raise(StandardError.new('test error'))
+        allow(Chatwerk::Helpers).to receive(:all_packages).and_raise(StandardError.new("test error"))
       end
 
-      it 'returns the error view' do
-        expect { described_class.package_todos(package_path: package_path) }.to raise_error(Chatwerk::Error)
+      it "returns the error view" do
+        expect { described_class.package_todos(package_path:) }.to raise_error(Chatwerk::Error)
       end
     end
   end
 
-  describe '.package_violations' do
-    let(:expected_output) { 'test output' }
+  describe ".package_violations" do
+    let(:expected_output) { "test output" }
 
     before do
       allow(Chatwerk::Helpers).to receive(:all_packages).and_return([package])
       allow(package).to receive(:violations).and_return(violations)
     end
 
-    it 'returns the violations details view' do
+    it "returns the violations details view" do
       allow(violations).to receive(:anonymous_sources_with_locations).and_return(anonymous_sources_with_locations)
-      expect(described_class.package_violations(package_path: package_path, constant_name: constant_name)).to eq(<<~STRING)
+      expect(described_class.package_violations(package_path:, constant_name:)).to eq(<<~STRING)
         app/models/test.rb
         1:   example usage
       STRING
     end
 
-    context 'when no violations found' do
-      it 'returns the no violations view' do
+    context "when no violations found" do
+      it "returns the no violations view" do
         allow(violations).to receive(:anonymous_sources_with_locations).and_return({})
-        expect(described_class.package_violations(package_path: package_path, constant_name: constant_name)).to eq(<<~STRING)
+        expect(described_class.package_violations(package_path:, constant_name:)).to eq(<<~STRING)
           No violations found in "packs/test_package" for "::TestPackage::TestClass".
           Ensure that constant_name is given in the format of "::ConstantName" or "::ConstantName::NestedConstant".
         STRING
       end
     end
 
-    context 'without constant name' do
-      let(:constant_name) { '' }
+    context "without constant name" do
+      let(:constant_name) { "" }
 
-      it 'returns the violations list view' do
+      it "returns the violations list view" do
         allow(violations).to receive(:anonymous_source_counts).and_return(anonymous_source_counts)
-        expect(described_class.package_violations(package_path: package_path)).to eq(<<~STRING)
+        expect(described_class.package_violations(package_path:)).to eq(<<~STRING)
           ::TestPackage::TestClass (3 violations)
         STRING
       end
     end
 
-    context 'when an error occurs' do
+    context "when an error occurs" do
       before do
-        allow(Chatwerk::Helpers).to receive(:all_packages).and_raise(StandardError.new('test error'))
+        allow(Chatwerk::Helpers).to receive(:all_packages).and_raise(StandardError.new("test error"))
       end
 
-      it 'returns the error view' do
-        expect { described_class.package_violations(package_path: package_path) }.to raise_error(Chatwerk::Error)
+      it "returns the error view" do
+        expect { described_class.package_violations(package_path:) }.to raise_error(Chatwerk::Error)
       end
     end
   end

@@ -1,6 +1,7 @@
+# typed: false
 # frozen_string_literal: true
 
-require 'mcp'
+require "mcp"
 
 module Chatwerk
   # MCP Server setup
@@ -8,20 +9,20 @@ module Chatwerk
     def self.server
       # Set up the server with all tools
       MCP::Server.new(
-        name: name,
+        name:,
         version: Chatwerk::VERSION,
         tools: [
           Tools::PrintEnvTool,
           Tools::PackagesTool,
           Tools::PackageTool,
           Tools::PackageTodosTool,
-          Tools::PackageViolationsTool
+          Tools::PackageViolationsTool,
         ]
       )
     end
 
     def self.name
-      'chatwerk'
+      "chatwerk"
     end
   end
 end

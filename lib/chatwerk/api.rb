@@ -1,7 +1,7 @@
 # typed: strict
 # frozen_string_literal: true
 
-require 'yaml'
+require "yaml"
 
 module Chatwerk
   module Api
@@ -18,16 +18,16 @@ module Chatwerk
         msg
       end
 
-      def packages(package_path: '')
+      def packages(package_path: "")
         packages = Helpers.all_packages(package_path)
 
         if packages.empty?
-          has_packwerk_yml = File.exist?('packwerk.yml')
+          has_packwerk_yml = File.exist?("packwerk.yml")
           Views::NoPackagesView.render(has_packwerk_yml:)
         else
           Views::PackagesView.render(packages:)
         end
-      rescue StandardError => e
+      rescue => e
         raise Chatwerk::Error.new(e, package_path:)
       end
 
@@ -35,11 +35,11 @@ module Chatwerk
         package = Helpers.find_package(package_path)
 
         Views::PackageView.render(package:)
-      rescue StandardError => e
+      rescue => e
         raise Chatwerk::Error.new(e, package_path:)
       end
 
-      def package_todos(package_path:, constant_name: '')
+      def package_todos(package_path:, constant_name: "")
         package = Helpers.find_package(package_path)
         constant_name = Helpers.normalize_constant_name(constant_name)
         violations = package.todos
@@ -49,11 +49,11 @@ module Chatwerk
         else
           Views::ViolationsDetailsView.render(package:, violations:, constant_name:)
         end
-      rescue StandardError => e
+      rescue => e
         raise Chatwerk::Error.new(e, package_path:, constant_name:)
       end
 
-      def package_violations(package_path:, constant_name: '')
+      def package_violations(package_path:, constant_name: "")
         package = Helpers.find_package(package_path)
         constant_name = Helpers.normalize_constant_name(constant_name)
         violations = package.violations
@@ -63,7 +63,7 @@ module Chatwerk
         else
           Views::ViolationsDetailsView.render(package:, violations:, constant_name:)
         end
-      rescue StandardError => e
+      rescue => e
         raise Chatwerk::Error.new(e, package_path:, constant_name:)
       end
     end

@@ -1,3 +1,4 @@
+# typed: false
 # frozen_string_literal: true
 
 module Chatwerk
@@ -8,7 +9,7 @@ module Chatwerk
     module_function :chdir
 
     def env_pwd
-      path = ENV.fetch('PWD', pwd)
+      path = ENV.fetch("PWD", pwd)
       # Use realpath if the path exists, otherwise fall back to expand_path
       File.directory?(path) ? File.realpath(path) : File.expand_path(path)
     end
@@ -21,22 +22,22 @@ module Chatwerk
 
     def normalize_package_path(package_path)
       package_path = package_path.to_s.strip
-      package_path = package_path.delete_prefix('/')
-      package_path = package_path.delete_suffix('/package.yml')
-      package_path = package_path.delete_suffix('/package_todo.yml')
-      package_path.delete_suffix('/')
+      package_path = package_path.delete_prefix("/")
+      package_path = package_path.delete_suffix("/package.yml")
+      package_path = package_path.delete_suffix("/package_todo.yml")
+      package_path.delete_suffix("/")
     end
     module_function :normalize_package_path
 
     def normalize_constant_name(constant_name)
       constant_name = constant_name.to_s.strip
-      return '' if constant_name.empty?
+      return "" if constant_name.empty?
 
-      constant_name.sub(/^(::)?/, '::')
+      constant_name.sub(/^(::)?/, "::")
     end
     module_function :normalize_constant_name
 
-    def all_packages(path_pattern = '')
+    def all_packages(path_pattern = "")
       path_pattern = normalize_package_path(path_pattern)
       if path_pattern.empty?
         QueryPackwerk::Packages.all.to_a
